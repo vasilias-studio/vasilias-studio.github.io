@@ -4,7 +4,7 @@
     "url": "https://vasilias-studio.github.io/",
     "version": "4.0",
     "generated": "2026-11-15",
-    "updatedAt": "2026-12-03T15:20:16.484Z"
+    "updatedAt": "2026-12-03T19:05:28.921Z"
   },
   "pitch": {
     "tagline": "Je conçois des identités visuelles et des expériences graphiques qui aident les marques à exprimer leur personnalité et à construire une image cohérente.",
@@ -848,6 +848,11 @@
       "path": "assets/hub-uploads/1796308857497-1-9oz1-000tj-1-.jpg",
       "bytes": 684632,
       "used": "social.html"
+    },
+    {
+      "path": "assets/hub-uploads/1796324713833-1-85ya-000tj-3-.jpg",
+      "bytes": 683682,
+      "used": "social.html"
     }
   ],
   "skills": [
@@ -936,7 +941,7 @@
         "assets/social-visuals.jpg"
       ],
       "gallery": [
-        "assets/hub-uploads/1796308857497-1-9oz1-000tj-1-.jpg",
+        "assets/hub-uploads/1796324713833-1-85ya-000tj-3-.jpg",
         "assets/hub-uploads/1794602744071-1-0a6c-11.png",
         "assets/hub-uploads/1794602744134-2-28f2-22.png",
         "assets/hub-uploads/1794602744159-3-a06a-1-magasin.png",
