@@ -4,7 +4,7 @@
     "url": "https://vasilias-studio.github.io/",
     "version": "4.0",
     "generated": "2026-11-15",
-    "updatedAt": "2026-11-17T14:01:00.308Z"
+    "updatedAt": "2026-12-03T15:19:40.171Z"
   },
   "pitch": {
     "tagline": "Je conçois des identités visuelles et des expériences graphiques qui aident les marques à exprimer leur personnalité et à construire une image cohérente.",
@@ -843,6 +843,11 @@
       "path": "assets/hub-uploads/1794798039378-1-d66i-Social.jpg",
       "bytes": 967311,
       "used": "social.html"
+    },
+    {
+      "path": "assets/hub-uploads/1796308857497-1-9oz1-000tj-1-.jpg",
+      "bytes": 684632,
+      "used": "social.html"
     }
   ],
   "skills": [
@@ -931,13 +936,14 @@
         "assets/social-visuals.jpg"
       ],
       "gallery": [
+        "assets/hub-uploads/1796308857497-1-9oz1-000tj-1-.jpg",
         "assets/hub-uploads/1794602744071-1-0a6c-11.png",
         "assets/hub-uploads/1794602744134-2-28f2-22.png",
         "assets/hub-uploads/1794602744159-3-a06a-1-magasin.png",
         "assets/hub-uploads/1794526256199-1-3j5s-Plan-de-travail-3.jpg",
         "assets/hub-uploads/1794043740065-3-z5ds-Plan-de-travail-1-1-.jpg",
-        "assets/hub-uploads/1794647506572-1-d8a1-Pr-s-de-9-foyers-sur-10-poss-dent-au-moins-un-smartphone.-1-.png",
-        "assets/hub-uploads/1794085791389-10-ibsw-10.jpg"
+        "assets/hub-uploads/1794085791389-10-ibsw-10.jpg",
+        "assets/hub-uploads/1794647506572-1-d8a1-Pr-s-de-9-foyers-sur-10-poss-dent-au-moins-un-smartphone.-1-.png"
       ],
       "formatsTitle": "Formats proposés",
       "formats": [
