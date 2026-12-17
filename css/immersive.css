@@ -46,3 +46,6 @@ html.imm-on .h2-process.imm-pinned {
   flex-direction: column;
   justify-content: center;
 }
+
+/* Carrousels Projets : toujours visibles (ils ne dépendent plus d'aucune révélation) */
+html.imm-on #projets .h2-marquee { opacity: 1; transform: none; }

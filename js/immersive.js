@@ -21,6 +21,7 @@
   var lenis = null;
   var triggers = [];       // ScrollTriggers créés pour les reveals génériques
   var mm = null;
+  var rateReady = false, rate = 1, lastRate = 1, tracks = [];
 
   try {
     root.classList.add('imm-on');
@@ -195,11 +196,6 @@
       var marquees = gsap.utils.toArray('#projets .h2-marquee');
       marquees.forEach(function (m) {
         m.removeAttribute('style');
-        // Les marges négatives d'origine sont portées par le CSS : on ne touche qu'à l'opacité et au décalage
-        gsap.fromTo(m, { opacity: 0, y: 60 }, {
-          opacity: 1, y: 0, ease: 'none', clearProps: 'transform',
-          scrollTrigger: { trigger: m, start: 'top 98%', end: 'top 70%', scrub: 0.4 }
-        });
         ScrollTrigger.create({
           trigger: m, start: 'top bottom', end: 'bottom top',
           onUpdate: function (self) { m.style.setProperty('--mp', self.progress.toFixed(4)); }
@@ -207,7 +203,6 @@
       });
 
       // Vitesse des défilements automatiques : accélère avec la vélocité du scroll, puis retombe
-      var tracks = [];
       function collectTracks() {
         tracks = gsap.utils.toArray('#projets .h2-track').map(function (t) {
           var a = t.getAnimations && t.getAnimations()[0];
@@ -215,15 +210,19 @@
         }).filter(Boolean);
       }
       collectTracks();
-      var rate = 1;
+      if (!rateReady) { rateReady = true;
       gsap.ticker.add(function () {
         if (!tracks.length || !lenis) return;
         var target = 1 + Math.min(Math.abs(lenis.velocity || 0), 60) * 0.06;
         rate += (target - rate) * 0.08;
         if (Math.abs(rate - 1) < 0.002) rate = 1;
-        tracks.forEach(function (a) { a.playbackRate = rate; });
+        var r = Math.round(rate * 100) / 100;
+        if (r === lastRate) return;
+        lastRate = r;
+        tracks.forEach(function (a) { a.playbackRate = r; });
       });
-      document.addEventListener('vasilias:hydrated', collectTracks);
+      document.addEventListener('vasilias:hydrated', function () { collectTracks(); });
+      }
 
       /* Champs d'intervention : lignes qui entrent en alternance */
       gsap.utils.toArray('#champs .h2-row').forEach(function (row, i) {
@@ -236,14 +235,35 @@
       });
     }
 
-    if (isHome) buildHome();
+    var homeCtx = null;
+    function startHome() { homeCtx = gsap.context(buildHome); }
+    if (isHome) startHome();
     scanReveals();
 
     /* ---------- 4. Rafraîchissements ---------- */
     var refresh = function () { ScrollTrigger.refresh(); };
     window.addEventListener('load', function () { refresh(); setTimeout(refresh, 600); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
-    document.addEventListener('vasilias:hydrated', function () { scanReveals(); refresh(); });
+    document.addEventListener('vasilias:hydrated', function () {
+      if (isHome && homeCtx) {
+        if (mm) { try { mm.revert(); } catch (e) {} }
+        homeCtx.revert();
+        startHome();
+      }
+      scanReveals(); refresh();
+    });
+    var rt = null;
+    var debounced = function () { clearTimeout(rt); rt = setTimeout(refresh, 200); };
+    if (window.ResizeObserver) {
+      var lastH = document.documentElement.scrollHeight;
+      new ResizeObserver(function () {
+        var h = document.documentElement.scrollHeight;
+        if (Math.abs(h - lastH) > 2) { lastH = h; debounced(); }
+      }).observe(document.body);
+    }
+    document.addEventListener('load', function (e) {
+      if (e.target && e.target.tagName === 'IMG') debounced();
+    }, true);
     window.addEventListener('pageshow', function (e) { if (e.persisted) refresh(); });
     window.addEventListener('orientationchange', function () { setTimeout(refresh, 250); });
   } catch (err) {
